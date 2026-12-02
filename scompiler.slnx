@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../Allegro/Allegro.vcxproj" Id="90c39e00-0bed-4246-87c4-83e49dadb333" />
+  <Project Path="../Wind/Wind.vcxproj" Id="0c28f833-9bbd-47dc-9bde-f2d3245f3f88" />
+  <Project Path="scompiler.vcxproj" Id="e81cad27-103f-4e6d-8f75-40b6dfaa6367" />
+</Solution>
