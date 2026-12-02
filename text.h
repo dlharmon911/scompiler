@@ -1,7 +1,7 @@
 /*
  * File generated from compiled manifest.
  * 
- * Timestamp: 2026-12-01 18:11:36
+ * Timestamp: 2026-12-01 18:34:33
  * 
  * Do not modify this file.
  */
@@ -36,13 +36,13 @@ wind_stringview_t test_get_stringview(size_t id);
 
 #ifdef TEST_STRING_DATA_IMPLEMENTATION
 
-static const char* const _test_MAIN_STRING = "This is a description of the text fileNothing to see hereThis is the Title1.0";
+static const char* const _TEST_MAIN_STRING = "This is a description of the text fileNothing to see hereThis is the Title1.0";
 
-static const char* const _TEST_MAIN_STRING_STRING_ARRAY[_TEST_MAIN_STRING_STRING_ID_COUNT] =
+static const size_t TEST_STRING_ARRAY[TEST_STRING_ID_COUNT][2] =
 {
-	[TEST_STRING_ID_DESCRIPTION] = { 0x0, 0x26 }
-	[TEST_STRING_ID_TEST] = { 0x26, 0x13 }
-	[TEST_STRING_ID_TITLE] = { 0x39, 0x11 }
+	[TEST_STRING_ID_DESCRIPTION] = { 0x0, 0x26 },
+	[TEST_STRING_ID_TEST] = { 0x26, 0x13 },
+	[TEST_STRING_ID_TITLE] = { 0x39, 0x11 },
 	[TEST_STRING_ID_VERSION] = { 0x4a, 0x3 }
 };
 
@@ -53,7 +53,11 @@ wind_stringview_t test_get_stringview(size_t id)
 		return (wind_stringview_t){ 0x0, 0x0 };
 	}
 
-	return TEST_STRING_ARRAY[id];
+	return (wind_stringview_t)
+	{
+		.m_data = _TEST_MAIN_STRING + TEST_STRING_ARRAY[id][0],
+		.m_size = TEST_STRING_ARRAY[id][1]
+	}; 
 }
 
 #endif // !TEST_STRING_DATA_IMPLEMENTATION

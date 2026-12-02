@@ -200,10 +200,11 @@ namespace scompiler
 
 	static auto output_string_array(ALLEGRO::FILE& file, const std::string& prefix, const wind::json::object_t& obj) -> std::int32_t
 	{
-		std::string name{ std::format(SCOMPILER::STRING::STRINGVIEW_MAIN_NAME_FORMAT, prefix) };
-		std::string outstr{ std::format(SCOMPILER::STRING::STRINGVIEW_ARRAY_START_FORMAT, name, name) };
+		std::string outstr{ std::format(SCOMPILER::STRING::STRINGVIEW_ARRAY_START_FORMAT, prefix, prefix) };
 		output_str(file, outstr);
 		size_t offset{ 0 };
+		size_t index{ 0 };
+		size_t count{ obj.size() };
 
 		for (const auto& [key, val] : obj)
 		{
@@ -213,6 +214,7 @@ namespace scompiler
 				std::cerr << "Error: JSON value must be a string" << std::endl;
 				return -1;
 			}
+
 			const wind::string_t& str_val{ val.get_as_string() };
 			std::string key_upper{ cstr_to_upper(key.c_str()) };
 			size_t strlen{ str_val.length() };
@@ -221,6 +223,15 @@ namespace scompiler
 
 			outstr = std::format(SCOMPILER::STRING::STRINGVIEW_ARRAY_ENTRY_FORMAT, idname, offset, strlen);
 			offset += strlen;
+
+			++index;
+
+			if (index < count)
+			{
+				outstr.push_back(','); 
+			}
+
+			outstr.push_back('\n');
 
 			output_str(file, outstr);
 		}
@@ -238,10 +249,10 @@ namespace scompiler
 		outstr = std::format(SCOMPILER::STRING::DEFINITION_START_FORMAT, upper_prefix);
 		output_str(file, outstr);
 
-		output_string_data(file, lower_prefix, obj);
+		output_string_data(file, upper_prefix, obj);
 		output_string_array(file, upper_prefix, obj);
 
-		outstr = std::format(SCOMPILER::STRING::GET_STRINGVIEW_DEFINITION_FORMAT, SCOMPILER::STRING::STRINGVIEW, lower_prefix, upper_prefix, SCOMPILER::STRING::STRINGVIEW, upper_prefix);
+		outstr = std::format(SCOMPILER::STRING::GET_STRINGVIEW_DEFINITION_FORMAT, SCOMPILER::STRING::STRINGVIEW, lower_prefix, upper_prefix);
 		output_str(file, outstr);
 
 		outstr = std::format(SCOMPILER::STRING::DEFINITION_END_FORMAT, upper_prefix);

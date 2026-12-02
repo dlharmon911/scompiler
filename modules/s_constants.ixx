@@ -95,7 +95,7 @@ namespace SCOMPILER::STRING
 
 	export constexpr const char* const STRINGVIEW_ARRAY_START_FORMAT
 	{
-		"static const char* const {}_STRING_ARRAY[{}_STRING_ID_COUNT] =\n{{\n"
+		"static const size_t {}_STRING_ARRAY[{}_STRING_ID_COUNT][2] =\n{{\n"
 	};
 
 	export constexpr const char* const STRINGVIEW_ARRAY_END_FORMAT
@@ -105,20 +105,24 @@ namespace SCOMPILER::STRING
 
 	export constexpr const char* const STRINGVIEW_ARRAY_ENTRY_FORMAT
 	{
-		"\t[{}] = {{ {:#x}, {:#x} }}\n"
+		"\t[{}] = {{ {:#x}, {:#x} }}"
 	};
 
 
 
 	export constexpr const char* const GET_STRINGVIEW_DEFINITION_FORMAT
 	{
-		"{} {}_get_stringview(size_t id)\n" \
+		"{0} {1}_get_stringview(size_t id)\n" \
 		"{{\n" \
-		"\tif (id >= {}_STRING_ID_COUNT)\n" \
+		"\tif (id >= {2}_STRING_ID_COUNT)\n" \
 		"\t{{\n" \
-		"\t\treturn ({}){{ 0x0, 0x0 }};\n" \
+		"\t\treturn ({0}){{ 0x0, 0x0 }};\n" \
 		"\t}}\n\n" \
-		"\treturn {}_STRING_ARRAY[id];\n" \
+		"\treturn ({0})\n"\
+		"\t{{\n"\
+		"\t\t.m_data = _{2}_MAIN_STRING + {2}_STRING_ARRAY[id][0],\n"\
+		"\t\t.m_size = {2}_STRING_ARRAY[id][1]\n"\
+		"\t}}; \n" \
 		"}}\n\n"
 	};
 }
